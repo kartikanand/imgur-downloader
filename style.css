@@ -1,0 +1,6 @@
+:root { color-scheme: light dark; }
+body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 60rem; padding: 0 1rem; }
+form { display: grid; gap: 1rem; justify-items: start; }
+label { display: grid; gap: 0.25rem; }
+#images { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: 1rem; padding: 0; list-style: none; }
+#images img, #images video { width: 100%; height: 10rem; object-fit: cover; display: block; }

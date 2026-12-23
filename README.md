@@ -1,21 +1,13 @@
 # imgur-downloader
 
-A Python script that downloads every image in an Imgur album. Images are fetched in parallel threads, with a progress bar.
+Download every image in an Imgur album, from the browser. Plain HTML, CSS and JavaScript, with no dependencies and no build step.
 
-## Setup
-
-```sh
-pip install -r requirements.txt
-export IMGUR_CLIENT_ID=<your client id>
-export IMGUR_CLIENT_SECRET=<your client secret>
-```
-
-Register an application at https://api.imgur.com/oauth2/addclient to get the credentials.
-
-## Usage
+## Run
 
 ```sh
-python album-downloader.py <album_id>
+python3 -m http.server
 ```
 
-The album ID is the last part of the album URL (`imgur.com/a/<album_id>`). Images are saved to the current directory as `<image_id>.<ext>`.
+Then open http://localhost:8000, enter your Imgur client ID and an album ID or URL (`imgur.com/a/<album_id>`). No client secret is needed. The client ID is sent only to Imgur and is not stored by the app.
+
+**Download all** saves files one at a time. Your browser may ask you to allow multiple downloads.

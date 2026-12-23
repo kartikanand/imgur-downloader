@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>imgur-downloader</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>imgur-downloader</h1>
+  <p>Download every image in an Imgur album.</p>
+
+  <form id="form">
+    <label>Imgur client ID <input type="password" id="client" required></label>
+    <label>Album ID or URL <input type="text" id="album" required></label>
+    <button id="load">Load album</button>
+  </form>
+
+  <p id="status" role="status"></p>
+  <button type="button" id="all" hidden>Download all</button>
+  <ul id="images"></ul>
+
+  <script src="imgur.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
