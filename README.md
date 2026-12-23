@@ -2,7 +2,9 @@
 
 Download every image in an Imgur album, from the browser. Plain HTML, CSS and JavaScript, with no dependencies and no build step.
 
-## Run
+**Demo:** https://kartikanand.github.io/imgur-downloader/
+
+## Run locally
 
 ```sh
 python3 -m http.server
