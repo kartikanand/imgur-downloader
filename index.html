@@ -3,25 +3,60 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
   <meta name="referrer" content="no-referrer">
   <title>imgur-downloader</title>
   <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/main.js"></script>
 </head>
 <body>
-  <h1>imgur-downloader</h1>
-  <p>Download every image in an Imgur album.</p>
+  <main class="page">
+    <header>
+      <h1>imgur<span>downloader</span></h1>
+      <a href="https://github.com/kartikanand/imgur-downloader">GitHub</a>
+    </header>
 
-  <form id="form">
-    <label>Imgur client ID <input type="password" id="client" required></label>
-    <label>Album ID or URL <input type="text" id="album" required></label>
-    <button id="load">Load album</button>
-  </form>
+    <form id="form" class="paste">
+      <label for="link">Paste or drop an Imgur link</label>
+      <div class="row">
+        <input type="text" id="link" placeholder="https://imgur.com/a/…" autocomplete="off">
+        <button id="fetch">Fetch</button>
+      </div>
+      <details id="settings">
+        <summary>Client ID (needed for albums)</summary>
+        <input type="password" id="client" autocomplete="off" aria-label="Imgur client ID" placeholder="Your Imgur client ID">
+        <p>Direct image links (i.imgur.com/…) work without one. Albums need an <a href="https://api.imgur.com/oauth2/addclient" target="_blank" rel="noopener">Imgur client ID</a>. It is kept only until you reload.</p>
+      </details>
+      <p id="status" role="status"></p>
+    </form>
 
-  <p id="status" role="status"></p>
-  <button type="button" id="all" hidden>Download all</button>
-  <ul id="images"></ul>
+    <section id="results" hidden>
+      <div class="toolbar">
+        <label class="check"><input type="checkbox" id="select-all" checked> Select all</label>
+        <span id="count"></span>
+        <button type="button" id="clear" class="plain">Clear</button>
+        <button type="button" id="zip">Download ZIP</button>
+      </div>
+      <progress id="progress" hidden></progress>
+      <ul id="grid" class="grid"></ul>
+    </section>
+  </main>
 
-  <script src="imgur.js"></script>
-  <script src="app.js"></script>
+  <dialog id="viewer" aria-label="Full size preview">
+    <div id="stage"></div>
+    <div class="row">
+      <button type="button" id="previous" class="plain">← Previous</button>
+      <button type="button" id="save-one">Download</button>
+      <button type="button" id="next" class="plain">Next →</button>
+      <button type="button" id="close" class="plain">Close</button>
+    </div>
+  </dialog>
+
+  <template id="frame-template">
+    <li class="frame">
+      <button type="button" class="open"></button>
+      <label><input type="checkbox" checked><span></span></label>
+    </li>
+  </template>
 </body>
 </html>
